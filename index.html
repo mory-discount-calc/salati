@@ -319,12 +319,17 @@
     CITIES.forEach(function (c) { h += '<option value="' + c[0] + '">' + c[lang === 'ar' ? 1 : 2] + '</option>'; });
     $('city').innerHTML = h;
   }
-  function setHint(m) { $('hint').textContent = m || ''; }
+  var hintSt = '';
+  function drawHint() {
+    var s = hintSt, c = cityById(loc.id) || DEF;
+    $('hint').textContent = !s ? '' : s === 'locating' ? t('locating') : loc.id === 'gps' ? t('saved') : t('denied') + ' ' + c[lang === 'ar' ? 1 : 2];
+  }
+  function setHint(k) { hintSt = k || ''; drawHint(); }
   var busy = false;
   function locate(user) {
-    if (!navigator.geolocation) { if (user) setHint(t('denied') + ' ' + DEF[lang === 'ar' ? 1 : 2]); return; }
+    if (!navigator.geolocation) { if (user) setHint('denied'); return; }
     if (busy) return; busy = true;
-    if (user) setHint(t('locating'));
+    if (user) setHint('locating');
     navigator.geolocation.getCurrentPosition(function (p) {
       busy = false; setHint('');
       var moved = loc.id !== 'gps' || Math.abs(p.coords.latitude - loc.lat) > 0.05 || Math.abs(p.coords.longitude - loc.lng) > 0.05;
@@ -332,7 +337,7 @@
       saveLoc(); if (moved) { cur.key = ''; } update();
     }, function () {
       busy = false;
-      if (user || loc.dflt) { var c = cityById(loc.id) || DEF; setHint(t('denied') + ' ' + c[lang === 'ar' ? 1 : 2]); }
+      if (user || loc.dflt) setHint('denied'); else setHint('');
       if (user && loc.id === 'gps') { /* keep last saved */ } else if (user) { $('city').value = loc.id; }
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 3600000 });
   }
@@ -348,7 +353,7 @@
     lang = l; sv('lang', l); D.setAttribute('lang', l); D.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
     document.querySelectorAll('[data-i]').forEach(function (n) { n.textContent = t(n.getAttribute('data-i')); });
     $('lang-ar').setAttribute('aria-pressed', l === 'ar'); $('lang-en').setAttribute('aria-pressed', l === 'en');
-    document.title = 'Salati'; fillCities(); cur.key = ''; update();
+    document.title = 'Salati'; fillCities(); drawHint(); cur.key = ''; update();
   }
   function setTheme(d) {
     D.setAttribute('data-theme', d ? 'dark' : 'light'); sv('theme', d ? 'dark' : 'light');

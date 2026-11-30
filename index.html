@@ -24,14 +24,14 @@
     D.setAttribute('data-accent', acc);
     var lang = 'ar';
     try { if (localStorage.getItem('salah-lang') === 'en') lang = 'en'; } catch (e) {}
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#171315' : '#f4efec');
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#0a0a0a' : '#f4efec');
     D.setAttribute('lang', lang); D.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
     if (lang === 'en') { D.classList.add('pre'); setTimeout(function () { D.classList.remove('pre'); }, 1500); }
   })();
 </script>
 <style>
   :root { --sand:#f4efec; --page:#ffffff; --ink:#251f21; --ink-2:#585254; --teal:#73a89a; --hairline:#eae9ea; --on:#fff; --acct:#73a89a; --track:#e2dfe0; --danger:#c23a3a; }
-  :root[data-theme="dark"] { --sand:#221c1f; --page:#171315; --ink:#f2ece9; --ink-2:#b0a7aa; --teal:#8ec4b5; --hairline:#3a3236; --on:#fff; --acct:#8ec4b5; --track:#000; --danger:#ef6b6b; }
+  :root[data-theme="dark"] { --sand:#141414; --page:#0a0a0a; --ink:#f2ece9; --ink-2:#b0b0b0; --teal:#8ec4b5; --hairline:#262626; --on:#fff; --acct:#8ec4b5; --track:#000; --danger:#ef6b6b; }
   :root[data-accent="red"] { --teal:#d64545; --on:#fff; --acct:#c23a3a; }
   :root[data-accent="black"] { --teal:#1e1e1e; --on:#fff; --acct:#1e1e1e; }
   :root[data-accent="gray"] { --teal:#6f6f73; --on:#fff; --acct:#5f5f63; }
@@ -361,7 +361,7 @@
   function setTheme(d) {
     D.setAttribute('data-theme', d ? 'dark' : 'light'); sv('theme', d ? 'dark' : 'light');
     $('theme-light').setAttribute('aria-pressed', !d); $('theme-dark').setAttribute('aria-pressed', d);
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', d ? '#171315' : '#f4efec');
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', d ? '#0a0a0a' : '#f4efec');
   }
   var ACC = { green: ['#73a89a', 'أخضر'], red: ['#d64545', 'أحمر'], black: ['#1e1e1e', 'أسود'], gray: ['#6f6f73', 'رمادي'], yellow: ['#f5b800', 'أصفر'] };
   function setAccent(a) {

@@ -331,7 +331,7 @@
     if (busy) return; busy = true;
     if (user) setHint('locating');
     navigator.geolocation.getCurrentPosition(function (p) {
-      busy = false; setHint('');
+      busy = false; setHint(''); sv('fixts', String(Date.now()));
       var moved = loc.id !== 'gps' || Math.abs(p.coords.latitude - loc.lat) > 0.05 || Math.abs(p.coords.longitude - loc.lng) > 0.05;
       loc = { lat: +p.coords.latitude.toFixed(4), lng: +p.coords.longitude.toFixed(4), tz: devTz, id: 'gps' };
       saveLoc(); if (moved) { cur.key = ''; } update();
@@ -373,16 +373,18 @@
   $('lang-ar').onclick = function () { setLang('ar'); }; $('lang-en').onclick = function () { setLang('en'); };
   $('prog').style.strokeDasharray = '100 100';
   setTheme(D.getAttribute('data-theme') === 'dark'); setAccent(D.getAttribute('data-accent')); setLang(lang); loop();
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { loop(); autoLocate(); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { loop(); setTimeout(autoLocate, 400); } });
   function autoLocate() {
     if (!navigator.geolocation) return;
     if (loc.dflt && !gv('asked')) { sv('asked', '1'); locate(false); return; }
     if (loc.id !== 'gps') return;
+    var last = +(gv('fixts') || 0);
+    if (Date.now() - last < 30 * 60000) return;
     if (navigator.permissions && navigator.permissions.query) {
       navigator.permissions.query({ name: 'geolocation' }).then(function (r) { if (r.state === 'granted') locate(false); }).catch(function () {});
     }
   }
-  autoLocate();
+  setTimeout(autoLocate, 800);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function () {});
   if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () {}); }
 })();

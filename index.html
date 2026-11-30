@@ -307,7 +307,7 @@
     $('nx').textContent = t('next');
     $('status').textContent = name + ' · ' + fmtTime(all[nx]);
     var p = (now - prev) / (all[nx] - prev); p = Math.min(1, Math.max(0, p));
-    $('prog').style.strokeDashoffset = String(100 * (1 - p));
+    $('prog').style.strokeDashoffset = String(100 * p); $('prog').style.opacity = p >= 0.995 ? 0 : 1;
     var todayIdx = nx - 5, k;
     for (k = 0; k < rows.length; k++) rows[k].classList.toggle('next', nx >= 5 && nx < 10 && k === nx - 5);
   }

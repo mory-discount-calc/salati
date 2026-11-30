@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Salati">
+<title>Salati</title>
+<meta name="application-name" content="Salati">
+<link rel="manifest" href="./manifest.webmanifest?v=1">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAHQElEQVR4nO2ZbYhc1RnH/89zzp07s/O2u9lNMmmITWNMNMGlrYGWoGLTF8GkbSJK8qmUllgaKBKliKX0xQbUlEKhSvOhoYhQBBulQUqLRv1S0mirJia1Ni9SYt7W3dmZvTtz79xzztMPs03SuLN3dmeTaWD/zIfh3Llznt85z3mec55Dy5Ytw/Us7rYBnWoeoNuaB+i25gG6rXmAbmseoNu67gH0nP8j0aXvIjN5EQDN7BXMFQARmCa7NwZOBCDnhBmeonZMUgxjYa14mphgXbtddwrABGaKYqmFzgm0ogUFTnlsreSyKopktOoUI5GhPO56c9xb0B+VTRRLoYdde1MxewAiKEZQlzBypQH1pXXZ24cyNy31PrlQF4sq49NbJxq79o6eHw11mqT1iBIQxbJjS/EbmwoDeT551vzi2fKf/1bLZdi1MQ80uwONYsQW1cDdttq/b0Pua+uzpSUeFNAQ+BSM2J/sHd33WhCEkvFpGrdWCuWq27G5+LPvD6LqYAVpFiMbd555470w2wbDbGbA0zQW2L6senh7/3c3F728Qt25CRcb8YvqnSPhA48PH/0g6iuoHp+m8QQiGIO+vHrgqwVXdS4SpRBXbapXbd9U+Mu7IREhyftmDKAVLpTtutX+Lx8aXLsmjYo1Y0YxicDvU4ePhff/4NzIuF3Ur2MjiX5snfTluTfHsFAMApQiZ7CoX2lF0kZImlke0AqVwG37Qu6FJ0trV/pmxADQikSgsnzkWHjfo+cqNVfMqtgk9y2ClEcfDtu/Hou4wLERY8U54Sy9/GY9NsKXh+TOATxNw2Pu3jtye366qOCTDZzW1LQDmspjZvvjwyPjNpsmY9sO5gKt8ePfjp48HqX6lS4or08feCX4zUvVQpZsG5Go3UWsGNWaG1rh73uylPOJDPi/7NZCFfnhJ4b37K8u7leNNsb+cjGhHklvjjfenv3EQv3uv6I/HqwxT07s3AAQwTr4ml7aXVq10reBVWpycp0DZ/jkqeiuB8/MyO4rGGKLoNbMJCj0cPspuS0XUkyVwO28v7hqTdqMX7IegACi5FcvVCsTTqtkl51STbv7izzYq3pzLDPZgyRHISYEdbdutf/tzUVbsUpfZr1AeVT9yP7pUC2XactlW0kE1iIxaE5hXvIvmOqRbNuQS+VZrFw+yE4Anw4eDS+Urafbctk5VwIAEaLYLRlQm9ZnURfF/+MkIgKFox/EYaOtkHc1lADAhFoo69emFy3RriFXGMlEMPLPfzc8jXaSztVQkgsROYc7hjJQ5KY0UTA67ro0+kAigIhoRSuXerCgFmaqrp7qpuucCMbIQJFvWKxhrvSfi/JmGz3nRAmj5wR+igpZhsPHzXQi8GjN8lRsWs7P1Vby9DvXjNCtHmN5SStu69x4NZQMoBhatXpEaMidQ5kFRY5Nd5ZyAoBiVGtybtRCTZEkieAaMrhYr1vt10Lh/zcAEWhFlcCdvmDQItGKgDV9b0tRdcX8NjIxGSdHTjagpk5ViuEC9/nbMnd9OlMen/1+btZKzgOexmtv1xEJtx5jcfjRt/p7cxzFjq9tWkjozTpk0/zGe9H7Jxrk05Q1Ama4utxyi//zHQO1UJzDtfSm5OHSisYC9/zrAaXJtdgwKwUz5u69J//0zsGg5qy7duk5uR/rJN9Dzx0Ihk/H7LcsmGkFM+a2fr3w1EODsZGgLlpR4lQQTZEfZ6RkABGkU3zqrHni2THOkmt9YNcKpuy2bizs3126+YbUaNXWIlEMpaAYRJc+zGi2hw0xFp0kkHYP9cyYqMszjy68+4s5U7Zat+zTWqgeMg15/tWJPS9WDp+Imh6V0qSYBAIgisVaWItbb0wFdTc8ZtusAXcAQGgYyaZ5/+7SqhW+GZ+OwTkwAzmOK+7gP8LX/15/51Tj9HlTnXDNcsPykl46oLd8JX/iRPTYM2URJJfgOgQAoBVVJuzQp/x9u0vFvDLBdAwCOCtKEzIMAqyEVRc2pFmIz+cUFupTh+tffvBMELq0N10Fcs4AAGiF8ZqsKHm/fmRw6NaMLdumQ0+H4QCAANbN+oyACVn63R+qjzw9ElvxU1NH56sCcJEhl6Fd31mw7Z4CYrF1AYFpurUoAuuEibiH44bbtbf81O/HfJ883ZH1swEAoBgNI2Ekd38u+8Nv9q260QeA0DkDJ3LFwUBEmIhTBJ9g5MCh+mN7R98+HhVzTM26Rmea5f1AMxpWAteb4zs/k9m6Ib9+bTrXp6AAe9l6ZICBhpy9YA68WX/uleDQsdAJcj003RnjGgA01bzYCuqOCMtL3mdv9m9amlqzzCsUlBghTR+eN8fPxEdORm+9H50dsZ5CLsMgdOg2cwaA5upkAAgb0sxKngYzQQCCtZMtGZ9THkTm0vSmOr3kE0zeKKY8SqeIiOTitltANNniZNpzaQeas3tiEVjBleno4y1zrev+pn4eoNuaB+i25gG6rXmAbuu6B/gPwC9VkaCFnD8AAAAASUVORK5CYII=">
+<script>
+  (function () {
+    document.documentElement.classList.add('pre'); setTimeout(function () { document.documentElement.classList.remove('pre'); }, 1500);
+    var D = document.documentElement, s = null;
+    try { s = localStorage.getItem('salah-theme'); } catch (e) {}
+    var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    D.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var acc = 'green';
+    try { var a = localStorage.getItem('salah-accent'); if (a && /^(green|red|black|gray|yellow)$/.test(a)) acc = a; } catch (e) {}
+    D.setAttribute('data-accent', acc);
+    var lang = 'ar';
+    try { if (localStorage.getItem('salah-lang') === 'en') lang = 'en'; } catch (e) {}
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#171315' : '#f4efec');
+    D.setAttribute('lang', lang); D.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+  })();
+</script>
+<style>
+  :root { --sand:#f4efec; --page:#ffffff; --ink:#251f21; --ink-2:#585254; --teal:#73a89a; --hairline:#eae9ea; --on:#fff; --acct:#73a89a; --track:#e2dfe0; --danger:#c23a3a; }
+  :root[data-theme="dark"] { --sand:#221c1f; --page:#171315; --ink:#f2ece9; --ink-2:#b0a7aa; --teal:#8ec4b5; --hairline:#3a3236; --on:#fff; --acct:#8ec4b5; --track:#000; --danger:#ef6b6b; }
+  :root[data-accent="red"] { --teal:#d64545; --on:#fff; --acct:#c23a3a; }
+  :root[data-accent="black"] { --teal:#1e1e1e; --on:#fff; --acct:#1e1e1e; }
+  :root[data-accent="gray"] { --teal:#6f6f73; --on:#fff; --acct:#5f5f63; }
+  :root[data-accent="yellow"] { --teal:#f5b800; --on:#1e1e1e; --acct:#8a6200; }
+  :root[data-theme="dark"][data-accent="red"] { --teal:#ef6b6b; --on:#1e1e1e; --acct:#ef6b6b; }
+  :root[data-theme="dark"][data-accent="black"] { --teal:#f2ece9; --on:#1e1e1e; --acct:#f2ece9; }
+  :root[data-theme="dark"][data-accent="gray"] { --teal:#a9a9ae; --on:#1e1e1e; --acct:#a9a9ae; }
+  :root[data-theme="dark"][data-accent="yellow"] { --teal:#ffc83d; --on:#1e1e1e; --acct:#ffc83d; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--page); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    font-size: 14px; line-height: 24px;
+    padding: calc(16px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom)); }
+  button, input { font-family: inherit; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .theme { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--hairline); border-radius: 999px; }
+  .theme button { font: inherit; min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); cursor: pointer; }
+  .theme button[aria-pressed="true"] { background: var(--teal); color: var(--on); font-weight: 600; }
+  h1 { font-size: 28px; line-height: 1.15; font-weight: 400; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .sub { color: var(--acct); font-weight: 600; margin: 0 0 20px; }
+  .dnav { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; direction: ltr; }
+  .dnav button { font: inherit; width: 44px; height: 44px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--page); color: var(--ink); font-size: 20px; cursor: pointer; }
+  .dnav button:disabled { opacity: .35; }
+  .dlabel { position: relative; min-width: 150px; min-height: 44px; border: 1px solid var(--hairline); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 18px; text-align: center; }
+  .dlabel small { color: var(--ink-2); font-size: 12px; }
+  .dlabel input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .dial { position: relative; width: 240px; height: 240px; margin: 0 auto 8px; }
+  .dial svg { width: 100%; height: 100%; }
+  .track { fill: none; stroke: var(--track); stroke-width: 9; stroke-linecap: round; }
+  .prog { fill: none; stroke: var(--teal); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset .35s ease; }
+  .prog.over { stroke: var(--danger); }
+  .time { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .digits { font-size: 48px; font-weight: 200; line-height: 1.1; font-variant-numeric: tabular-nums; direction: ltr; }
+  .status { color: var(--ink-2); margin-top: 4px; }
+  .lim { text-align: center; color: var(--ink-2); margin: 0 0 24px; }
+  .lim button { font: inherit; border: 0; background: none; color: var(--acct); font-weight: 600; cursor: pointer; padding: 6px 4px; }
+  .form { display: grid; grid-template-columns: 1fr 112px; gap: 8px; margin-bottom: 8px; }
+  .form input { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--page); color: var(--ink); }
+  html[dir="rtl"] #amt { text-align: right; }
+  .form input:focus, .lim input:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .add { grid-column: 1 / -1; font: inherit; font-size: 18px; font-weight: 600; min-height: 52px; border: 0; border-radius: 16px; background: var(--teal); color: var(--on); cursor: pointer; }
+  .add:active { transform: scale(.98); }
+  .cancel { grid-column: 1 / -1; font: inherit; min-height: 44px; border: 1px solid var(--hairline); border-radius: 16px; background: var(--page); color: var(--ink); cursor: pointer; display: none; }
+  .editing .cancel { display: block; }
+  .hint { color: var(--danger); min-height: 24px; margin: 0 0 8px; }
+  .list { margin: 8px 0 24px; padding: 0; list-style: none; border-top: 1px solid var(--hairline); }
+  .item { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+  .item .nm { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+  .item .am { font-weight: 600; font-variant-numeric: tabular-nums; direction: ltr; white-space: nowrap; }
+  .item button { font: inherit; font-size: 13px; min-height: 36px; padding: 0 10px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--page); color: var(--ink-2); cursor: pointer; }
+  .item button.del { color: var(--danger); }
+  .item.sel { background: var(--sand); }
+  .empty { color: var(--ink-2); text-align: center; padding: 16px 0; }
+  .accent { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .accent .lbl { color: var(--ink-2); }
+  .sw { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(128,128,128,.55); position: relative; }
+  .sw::before { content: ""; position: absolute; inset: -6px; }
+  .sw[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .closing { color: var(--ink-2); margin: 16px 0 0; text-align: center; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tabs button { flex: 1; font: inherit; min-height: 44px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--page); color: var(--ink); cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--on); font-weight: 600; }
+  body.vm .dview { display: none; }
+  body:not(.vm) #months { display: none; }
+  .mon { border: 1px solid var(--hairline); border-radius: 12px; margin: 0 0 12px; overflow: hidden; }
+  .mon > button { width: 100%; font: inherit; background: var(--page); color: var(--ink); border: 0; padding: 12px 14px; display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: start; }
+  .mon .mn { flex: 1 1 auto; }
+  .mon .mn b { display: block; font-weight: 600; }
+  .mon .mn small { color: var(--ink-2); font-size: 12px; }
+  .mon .tot { font-weight: 600; font-variant-numeric: tabular-nums; direction: ltr; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 11px; line-height: 18px; padding: 0 8px; border-radius: 999px; background: var(--teal); color: var(--on); margin-inline-start: 6px; font-weight: 600; }
+  .tag.closed { background: var(--sand); color: var(--ink-2); }
+  .mdays { display: none; border-top: 1px solid var(--hairline); }
+  .mon.open .mdays { display: block; }
+  .mdays button { width: 100%; font: inherit; background: var(--page); color: var(--ink); border: 0; border-bottom: 1px solid var(--hairline); padding: 10px 14px; display: flex; gap: 8px; cursor: pointer; text-align: start; }
+  .mdays button:last-child { border-bottom: 0; }
+  .mdays .dn { flex: 1 1 auto; }
+  .mdays .dn small { color: var(--ink-2); }
+  .mdays .tot { font-weight: 400; }
+  .lim input { width: 96px; font: inherit; font-size: 16px; padding: 6px 8px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--page); color: var(--ink); text-align: center; }
+  .hij { color: var(--ink-2); margin: 0 0 20px; }
+  .sub { margin-bottom: 4px; }
+  h1 { margin-bottom: 4px; }
+  .list { margin: 0 0 24px; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--hairline); font-size: 17px; }
+  .row .tm { font-variant-numeric: tabular-nums; direction: ltr; }
+  .row.next { background: var(--sand); }
+  .row.next .nm, .row.next .tm { color: var(--acct); font-weight: 600; }
+  .dial { width: 240px; height: 240px; }
+  .digits { font-size: 44px; }
+  .nx { color: var(--ink-2); margin-bottom: 2px; }
+  .loc { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; }
+  .loc .lbl { color: var(--ink-2); }
+  .loc select { flex: 1; font: inherit; font-size: 16px; min-height: 44px; padding: 0 12px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--page); color: var(--ink); }
+  .hint { color: var(--ink-2); min-height: 24px; margin: 0 0 16px; }
+  .accent { margin-top: 8px; }
+</style>
+<style>html{background:var(--page)}html.pre body{visibility:hidden}</style></head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="theme" role="group" aria-label="وضع العرض">
+      <button type="button" id="theme-light" aria-pressed="true" data-i="light">نهاري</button>
+      <button type="button" id="theme-dark" aria-pressed="false" data-i="dark">ليلي</button>
+    </div>
+    <div class="theme" role="group" aria-label="اللغة">
+      <button type="button" id="lang-ar" aria-pressed="true">العربية</button>
+      <button type="button" id="lang-en" aria-pressed="false">English</button>
+    </div>
+  </div>
+  <h1 id="wd"></h1>
+  <p class="sub" id="greg"></p>
+  <p class="hij" id="hij"></p>
+
+  <ul class="list" id="list"></ul>
+
+  <div class="dial">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <path class="track" d="M 29.22 99.40 A 50 50 0 1 1 90.78 99.40" pathLength="100"></path>
+      <path class="prog" id="prog" d="M 29.22 99.40 A 50 50 0 1 1 90.78 99.40" pathLength="100"></path>
+    </svg>
+    <div class="time">
+      <div class="nx" id="nx"></div>
+      <div class="digits" id="digits">0:00:00</div>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+  <div class="loc">
+    <label class="lbl" for="city" data-i="where">المكان</label>
+    <select id="city"></select>
+  </div>
+  <p class="hint" id="hint"></p>
+
+  <div class="accent" id="accent" role="group" aria-label="اللون"><span class="lbl" data-i="accent">اللون</span></div>
+  <p class="closing"><span data-i="closing">تطوير عمرو مصطفى توفيق</span><br><span data-i="version">v1.0</span></p>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var D = document.documentElement;
+  var T = {
+    ar: { light: 'نهاري', dark: 'ليلي', accent: 'اللون', where: 'المكان', gps: 'موقعي الحالي',
+      n: ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'], next: 'الصلاة القادمة', left: 'باقي على',
+      denied: 'تعذّر تحديد الموقع. بنستخدم', saved: 'آخر موقع محفوظ', locating: 'بنحدد موقعك...',
+      closing: 'تطوير عمرو مصطفى توفيق', version: 'v1.0' },
+    en: { light: 'Light', dark: 'Dark', accent: 'Color', where: 'Place', gps: 'My current location',
+      n: ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], next: 'Next prayer', left: 'Time left to',
+      denied: 'Could not get your location. Using', saved: 'Last saved location', locating: 'Finding your location...',
+      closing: 'Developed by Amr Moustafa Tawfik', version: 'v1.0' }
+  };
+  var CITIES = [
+    ['mansoura', 'المنصورة', 'Mansoura', 31.0409, 31.3785, 'Africa/Cairo'],
+    ['cairo', 'القاهرة', 'Cairo', 30.0444, 31.2357, 'Africa/Cairo'],
+    ['giza', 'الجيزة', 'Giza', 30.0131, 31.2089, 'Africa/Cairo'],
+    ['alex', 'الإسكندرية', 'Alexandria', 31.2001, 29.9187, 'Africa/Cairo'],
+    ['tanta', 'طنطا', 'Tanta', 30.7865, 31.0004, 'Africa/Cairo'],
+    ['zagazig', 'الزقازيق', 'Zagazig', 30.5877, 31.502, 'Africa/Cairo'],
+    ['damietta', 'دمياط', 'Damietta', 31.4165, 31.8133, 'Africa/Cairo'],
+    ['portsaid', 'بورسعيد', 'Port Said', 31.2653, 32.3019, 'Africa/Cairo'],
+    ['ismailia', 'الإسماعيلية', 'Ismailia', 30.5965, 32.2715, 'Africa/Cairo'],
+    ['suez', 'السويس', 'Suez', 29.9668, 32.5498, 'Africa/Cairo'],
+    ['shibin', 'شبين الكوم', 'Shibin El Kom', 30.5972, 31.0, 'Africa/Cairo'],
+    ['benha', 'بنها', 'Banha', 30.4659, 31.1848, 'Africa/Cairo'],
+    ['kafr', 'كفر الشيخ', 'Kafr El Sheikh', 31.1107, 30.9388, 'Africa/Cairo'],
+    ['damanhour', 'دمنهور', 'Damanhur', 31.0341, 30.4682, 'Africa/Cairo'],
+    ['fayoum', 'الفيوم', 'Fayoum', 29.3084, 30.8428, 'Africa/Cairo'],
+    ['beni', 'بني سويف', 'Beni Suef', 29.0661, 31.0994, 'Africa/Cairo'],
+    ['minya', 'المنيا', 'Minya', 28.1099, 30.7503, 'Africa/Cairo'],
+    ['asyut', 'أسيوط', 'Asyut', 27.1809, 31.1837, 'Africa/Cairo'],
+    ['sohag', 'سوهاج', 'Sohag', 26.5569, 31.6948, 'Africa/Cairo'],
+    ['qena', 'قنا', 'Qena', 26.1551, 32.716, 'Africa/Cairo'],
+    ['luxor', 'الأقصر', 'Luxor', 25.6872, 32.6396, 'Africa/Cairo'],
+    ['aswan', 'أسوان', 'Aswan', 24.0889, 32.8998, 'Africa/Cairo'],
+    ['hurghada', 'الغردقة', 'Hurghada', 27.2579, 33.8116, 'Africa/Cairo'],
+    ['sharm', 'شرم الشيخ', 'Sharm El Sheikh', 27.9158, 34.33, 'Africa/Cairo'],
+    ['matrouh', 'مرسى مطروح', 'Marsa Matruh', 31.3543, 27.2373, 'Africa/Cairo'],
+    ['arish', 'العريش', 'Arish', 31.1316, 33.7984, 'Africa/Cairo'],
+    ['makkah', 'مكة المكرمة', 'Makkah', 21.3891, 39.8579, 'Asia/Riyadh'],
+    ['madinah', 'المدينة المنورة', 'Madinah', 24.4672, 39.6024, 'Asia/Riyadh'],
+    ['riyadh', 'الرياض', 'Riyadh', 24.7136, 46.6753, 'Asia/Riyadh']
+  ];
+  var DEF = CITIES[0];
+  var lang = D.getAttribute('lang') === 'en' ? 'en' : 'ar';
+  function t(k) { return T[lang][k]; }
+  function sv(k, v) { try { localStorage.setItem('salah-' + k, v); } catch (e) {} }
+  function gv(k) { try { return localStorage.getItem('salah-' + k); } catch (e) { return null; } }
+  var devTz = 'Africa/Cairo';
+  try { devTz = Intl.DateTimeFormat().resolvedOptions().timeZone || devTz; } catch (e) {}
+
+  /* location: {lat, lng, tz, id (city id or 'gps')} */
+  var loc = null;
+  try { loc = JSON.parse(gv('loc') || 'null'); } catch (e) { loc = null; }
+  if (!loc || typeof loc.lat !== 'number' || typeof loc.lng !== 'number') loc = { lat: DEF[3], lng: DEF[4], tz: DEF[5], id: DEF[0], dflt: 1 };
+  function saveLoc() { sv('loc', JSON.stringify(loc)); }
+  function cityById(id) { for (var i = 0; i < CITIES.length; i++) if (CITIES[i][0] === id) return CITIES[i]; return null; }
+  function nearest() {
+    var best = null, bd = 1e9;
+    CITIES.forEach(function (c) { var dx = (c[3] - loc.lat) * 111, dy = (c[4] - loc.lng) * 111 * Math.cos(loc.lat * Math.PI / 180), d = Math.sqrt(dx * dx + dy * dy); if (d < bd) { bd = d; best = c; } });
+    return bd < 40 ? best : null;
+  }
+
+  /* ---- prayer calculation (Egyptian General Authority of Survey: Fajr 19.5, Isha 17.5, standard Asr), on the device ---- */
+  var R = Math.PI / 180;
+  function fix(a, b) { a = a - b * Math.floor(a / b); return a < 0 ? a + b : a; }
+  function jd(y, m, d) { if (m <= 2) { y -= 1; m += 12; } var A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4); return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5; }
+  function sun(j) {
+    var d = j - 2451545.0, g = fix(357.529 + 0.98560028 * d, 360), q = fix(280.459 + 0.98564736 * d, 360),
+      L = fix(q + 1.915 * Math.sin(g * R) + 0.020 * Math.sin(2 * g * R), 360), e = 23.439 - 0.00000036 * d,
+      ra = Math.atan2(Math.cos(e * R) * Math.sin(L * R), Math.cos(L * R)) / R / 15;
+    return { dec: Math.asin(Math.sin(e * R) * Math.sin(L * R)) / R, eqt: q / 15 - fix(ra, 24) };
+  }
+  function ha(alt, lat, dec) {
+    var c = (Math.sin(alt * R) - Math.sin(lat * R) * Math.sin(dec * R)) / (Math.cos(lat * R) * Math.cos(dec * R));
+    return c < -1 || c > 1 ? NaN : Math.acos(c) / R / 15;
+  }
+  function calc(y, m, d, lat, lng) {
+    var j0 = jd(y, m, d) - lng / 360, s = sun(j0 + 0.5), noon = fix(12 - lng / 15 - s.eqt, 24);
+    function at(sign, altf) {
+      var h = noon, i, sp, tr;
+      for (i = 0; i < 3; i++) { sp = sun(j0 + h / 24); tr = fix(12 - lng / 15 - sp.eqt, 24); h = tr + sign * ha(altf(sp), lat, sp.dec); }
+      return h;
+    }
+    var base = Date.UTC(y, m - 1, d);
+    var asrAlt = function (sp) { return Math.atan(1 / (1 + Math.tan(Math.abs(lat - sp.dec) * R))) / R; };
+    var hrs = [at(-1, function () { return -19.5; }), noon, at(1, asrAlt), at(1, function () { return -0.833; }), at(1, function () { return -17.5; })];
+    return hrs.map(function (h) { return isNaN(h) ? NaN : Math.round((base + h * 3600000) / 60000) * 60000; });
+  }
+  function ymd(ts, tz) {
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date(ts)), o = {};
+    p.forEach(function (x) { o[x.type] = +x.value; });
+    return o;
+  }
+  function addDay(o, n) { var d = new Date(Date.UTC(o.year, o.month - 1, o.day + n)); return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() }; }
+  function day(o) { return calc(o.year, o.month, o.day, loc.lat, loc.lng); }
+
+  /* ---- formatting ---- */
+  var locale = function () { return lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US'; };
+  function fmtTime(ts) { try { return new Intl.DateTimeFormat(locale(), { timeZone: loc.tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(ts)); } catch (e) { return ''; } }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var cur = { key: '', days: null }, tick = null;
+  function ensure(now) {
+    var o = ymd(now, loc.tz), key = o.year + '-' + o.month + '-' + o.day + '|' + loc.lat + '|' + loc.lng + '|' + loc.tz;
+    if (cur.key !== key) { cur = { key: key, o: o, days: [day(addDay(o, -1)), day(o), day(addDay(o, 1))] }; renderStatic(now); }
+    return cur;
+  }
+  function renderStatic(now) {
+    var o = cur.o, dt = new Date(now);
+    try {
+      $('wd').textContent = new Intl.DateTimeFormat(locale(), { timeZone: loc.tz, weekday: 'long' }).format(dt);
+      $('greg').textContent = new Intl.DateTimeFormat(locale(), { timeZone: loc.tz, day: 'numeric', month: 'long', year: 'numeric' }).format(dt);
+      $('hij').textContent = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-ca-islamic-umalqura-nu-latn' : 'en-u-ca-islamic-umalqura', { timeZone: loc.tz, day: 'numeric', month: 'long', year: 'numeric' }).format(dt).replace(/\s*(هـ|AH)\s*$/, '') + (lang === 'ar' ? ' هـ' : ' AH');
+    } catch (e) {}
+    var today = cur.days[1], nm = t('n');
+    $('list').innerHTML = nm.map(function (n, i) {
+      return '<li class="row" data-k="' + i + '"><span class="nm">' + n + '</span><span class="tm">' + (isNaN(today[i]) ? '--:--' : fmtTime(today[i])) + '</span></li>';
+    }).join('');
+    var c = cityById(loc.id), nr = loc.id === 'gps' ? nearest() : null, nameI = c || nr;
+    $('city').value = loc.id === 'gps' ? 'gps' : (c ? c[0] : 'gps');
+    var gpsOpt = $('city').querySelector('option[value="gps"]');
+    if (gpsOpt) gpsOpt.textContent = t('gps') + (loc.id === 'gps' && nr ? ' · ' + nr[lang === 'ar' ? 1 : 2] : '');
+    nameI = null;
+  }
+  function update() {
+    var now = Date.now(), c = ensure(now), all = c.days[0].concat(c.days[1], c.days[2]), nx = -1, i;
+    for (i = 0; i < all.length; i++) { if (all[i] > now) { nx = i; break; } }
+    var rows = document.querySelectorAll('#list .row');
+    if (nx < 0) return;
+    var prev = nx > 0 ? all[nx - 1] : all[nx] - 6 * 3600000, left = Math.max(0, all[nx] - now), s = Math.floor(left / 1000);
+    var name = t('n')[nx % 5];
+    $('digits').textContent = Math.floor(s / 3600) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+    $('nx').textContent = t('next');
+    $('status').textContent = name + ' · ' + fmtTime(all[nx]);
+    var p = (now - prev) / (all[nx] - prev); p = Math.min(1, Math.max(0, p));
+    $('prog').style.strokeDashoffset = String(100 * (1 - p));
+    var todayIdx = nx - 5, k;
+    for (k = 0; k < rows.length; k++) rows[k].classList.toggle('next', nx >= 5 && nx < 10 && k === nx - 5);
+  }
+  function loop() { clearInterval(tick); update(); tick = setInterval(update, 1000); }
+
+  /* ---- location ---- */
+  function fillCities() {
+    var h = '<option value="gps">' + t('gps') + '</option>';
+    CITIES.forEach(function (c) { h += '<option value="' + c[0] + '">' + c[lang === 'ar' ? 1 : 2] + '</option>'; });
+    $('city').innerHTML = h;
+  }
+  function setHint(m) { $('hint').textContent = m || ''; }
+  var busy = false;
+  function locate(user) {
+    if (!navigator.geolocation) { if (user) setHint(t('denied') + ' ' + DEF[lang === 'ar' ? 1 : 2]); return; }
+    if (busy) return; busy = true;
+    if (user) setHint(t('locating'));
+    navigator.geolocation.getCurrentPosition(function (p) {
+      busy = false; setHint('');
+      var moved = loc.id !== 'gps' || Math.abs(p.coords.latitude - loc.lat) > 0.05 || Math.abs(p.coords.longitude - loc.lng) > 0.05;
+      loc = { lat: +p.coords.latitude.toFixed(4), lng: +p.coords.longitude.toFixed(4), tz: devTz, id: 'gps' };
+      saveLoc(); if (moved) { cur.key = ''; } update();
+    }, function () {
+      busy = false;
+      if (user || loc.dflt) { var c = cityById(loc.id) || DEF; setHint(t('denied') + ' ' + c[lang === 'ar' ? 1 : 2]); }
+      if (user && loc.id === 'gps') { /* keep last saved */ } else if (user) { $('city').value = loc.id; }
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 3600000 });
+  }
+  $('city').onchange = function () {
+    var v = $('city').value;
+    if (v === 'gps') { locate(true); return; }
+    var c = cityById(v); if (!c) return;
+    loc = { lat: c[3], lng: c[4], tz: c[5], id: c[0] }; saveLoc(); setHint(''); cur.key = ''; update();
+  };
+
+  /* ---- shell ---- */
+  function setLang(l) {
+    lang = l; sv('lang', l); D.setAttribute('lang', l); D.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
+    document.querySelectorAll('[data-i]').forEach(function (n) { n.textContent = t(n.getAttribute('data-i')); });
+    $('lang-ar').setAttribute('aria-pressed', l === 'ar'); $('lang-en').setAttribute('aria-pressed', l === 'en');
+    document.title = 'Salati'; fillCities(); cur.key = ''; update();
+  }
+  function setTheme(d) {
+    D.setAttribute('data-theme', d ? 'dark' : 'light'); sv('theme', d ? 'dark' : 'light');
+    $('theme-light').setAttribute('aria-pressed', !d); $('theme-dark').setAttribute('aria-pressed', d);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', d ? '#171315' : '#f4efec');
+  }
+  var ACC = { green: ['#73a89a', 'أخضر'], red: ['#d64545', 'أحمر'], black: ['#1e1e1e', 'أسود'], gray: ['#6f6f73', 'رمادي'], yellow: ['#f5b800', 'أصفر'] };
+  function setAccent(a) {
+    D.setAttribute('data-accent', a); sv('accent', a);
+    document.querySelectorAll('.sw').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-a') === a); });
+  }
+  Object.keys(ACC).forEach(function (a) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.setAttribute('data-a', a); b.style.background = ACC[a][0];
+    b.setAttribute('aria-label', ACC[a][1]); b.onclick = function () { setAccent(a); }; $('accent').appendChild(b);
+  });
+  $('theme-light').onclick = function () { setTheme(false); }; $('theme-dark').onclick = function () { setTheme(true); };
+  $('lang-ar').onclick = function () { setLang('ar'); }; $('lang-en').onclick = function () { setLang('en'); };
+  $('prog').style.strokeDasharray = '100 100';
+  setTheme(D.getAttribute('data-theme') === 'dark'); setAccent(D.getAttribute('data-accent')); setLang(lang); loop();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { loop(); autoLocate(); } });
+  function autoLocate() {
+    if (!navigator.geolocation) return;
+    if (loc.dflt && !gv('asked')) { sv('asked', '1'); locate(false); return; }
+    if (loc.id !== 'gps') return;
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'geolocation' }).then(function (r) { if (r.state === 'granted') locate(false); }).catch(function () {});
+    }
+  }
+  autoLocate();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function () {});
+  if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () {}); }
+})();
+</script>
+<script>document.documentElement.classList.remove('pre')</script>
+</body>
+</html>

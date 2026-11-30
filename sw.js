@@ -1,7 +1,7 @@
 /* Salati — service worker
    Bump CACHE when index.html changes.
    Pages: cache first (opens instantly), refreshed in the background; the new version shows on the next open. */
-const CACHE = 'salati-v8';
+const CACHE = 'salati-v9';
 const PREFIX = 'salati-';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
